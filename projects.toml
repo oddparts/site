@@ -1,0 +1,5 @@
+[subrouter]
+repo = "https://github.com/oddparts/subrouter.git"
+description = "Route coding-agent requests across accounts."
+go = true
+releases = "https://github.com/oddparts/subrouter/releases"

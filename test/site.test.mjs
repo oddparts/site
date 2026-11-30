@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { unstable_startWorker } from 'wrangler';
+import { render } from '../build.mjs';
+
+test('catalog supports non-Go projects and escapes copy', () => {
+  const pages = render(`
+[widget]
+repo = "https://github.com/oddparts/widget.git"
+description = "Tools & widgets"
+`);
+  const page = pages.get('widget.html');
+  assert.match(page, /Tools &amp; widgets/);
+  assert.doesNotMatch(page, /go-import/);
+  assert.equal(pages.get('_redirects'), '/src/widget https://github.com/oddparts/widget 302\n');
+});
+
+test('catalog rejects reserved routes and non-HTTPS destinations', () => {
+  assert.throws(() => render('[src]'), /reserved project slug/);
+  assert.throws(() => render('[widget]\nrepo = "http://example.com/repo"'), /absolute HTTPS URL/);
+});
+
+test('Wrangler serves the project, Go discovery, shortcuts and misses', { timeout: 30_000 }, async () => {
+  process.env.WRANGLER_SEND_METRICS = 'false';
+  const worker = await unstable_startWorker({
+    config: fileURLToPath(new URL('../wrangler.toml', import.meta.url)),
+    dev: { server: { hostname: '127.0.0.1', port: 0 }, persist: false },
+  });
+  try {
+    const base = await worker.url;
+    const request = (path) => fetch(new URL(path, base), { redirect: 'manual' });
+    const home = await request('/');
+    assert.equal(home.status, 200);
+    assert.match(await home.text(), /href="\/subrouter"/);
+
+    for (const path of ['/subrouter', '/subrouter?go-get=1', '/subrouter/cmd/subrouter?go-get=1']) {
+      const response = await request(path);
+      assert.equal(response.status, 200, path);
+      assert.equal(response.headers.get('location'), null, path);
+      const html = await response.text();
+      assert.ok(html.includes('<meta name="go-import" content="oddparts.dev/subrouter git https://github.com/oddparts/subrouter.git">'), path);
+      assert.doesNotMatch(html, /go install/);
+    }
+
+    for (const [path, destination] of [
+      ['/src/subrouter', 'https://github.com/oddparts/subrouter'],
+      ['/releases/subrouter', 'https://github.com/oddparts/subrouter/releases'],
+    ]) {
+      const response = await request(path);
+      assert.equal(response.status, 302, path);
+      assert.equal(response.headers.get('location'), destination);
+      await response.body?.cancel();
+    }
+
+    for (const path of ['/unknown?go-get=1', '/docs/subrouter']) {
+      const response = await request(path);
+      assert.equal(response.status, 404, path);
+      assert.doesNotMatch(await response.text(), /go-import/);
+    }
+  } finally {
+    await worker.dispose();
+  }
+});
