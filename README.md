@@ -2,6 +2,8 @@
 
 The public project directory and Go module discovery site for `oddparts.dev`.
 `odd.parts` is a short alias, not a separate site or module namespace.
+Forgejo is the source repository. GitHub is a public mirror. Make changes
+on Forgejo so they pass the site and publication checks before mirroring.
 
 ## Add a project
 
