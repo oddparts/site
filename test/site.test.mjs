@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { unstable_startWorker } from 'wrangler';
@@ -18,10 +19,11 @@ description = "Tools & widgets"
 
 test('catalog rejects reserved routes and non-HTTPS destinations', () => {
   assert.throws(() => render('[src]'), /reserved project slug/);
+  assert.throws(() => render('[branding]'), /reserved project slug/);
   assert.throws(() => render('[widget]\nrepo = "http://example.com/repo"'), /absolute HTTPS URL/);
 });
 
-test('Wrangler serves the project, Go discovery, shortcuts and misses', { timeout: 30_000 }, async () => {
+test('Wrangler serves the branded site, Go discovery, shortcuts and misses', { timeout: 30_000 }, async () => {
   process.env.WRANGLER_SEND_METRICS = 'false';
   const worker = await unstable_startWorker({
     config: fileURLToPath(new URL('../wrangler.toml', import.meta.url)),
@@ -32,7 +34,20 @@ test('Wrangler serves the project, Go discovery, shortcuts and misses', { timeou
     const request = (path) => fetch(new URL(path, base), { redirect: 'manual' });
     const home = await request('/');
     assert.equal(home.status, 200);
-    assert.match(await home.text(), /href="\/subrouter"/);
+    const homepage = await home.text();
+    assert.match(homepage, /href="\/subrouter"/);
+    assert.ok(homepage.includes('<source media="(prefers-color-scheme: dark)" srcset="/branding/logos/odd-parts-lockup-dark.svg">'));
+    assert.ok(homepage.includes('content="https://oddparts.dev/branding/web/social-oddparts-dev.png"'));
+
+    for (const asset of [
+      'web/theme.css', 'web/favicon.ico', 'web/favicon.svg', 'web/apple-touch-icon.png',
+      'web/social-oddparts-dev.png', 'logos/odd-parts-lockup-light.svg', 'logos/odd-parts-lockup-dark.svg',
+    ]) {
+      const response = await request(`/branding/${asset}`);
+      assert.equal(response.status, 200, asset);
+      const source = await readFile(new URL(`../branding/${asset}`, import.meta.url));
+      assert.deepEqual(Buffer.from(await response.arrayBuffer()), source, asset);
+    }
 
     for (const path of ['/subrouter', '/subrouter?go-get=1', '/subrouter/cmd/subrouter?go-get=1']) {
       const response = await request(path);
@@ -53,7 +68,7 @@ test('Wrangler serves the project, Go discovery, shortcuts and misses', { timeou
       await response.body?.cancel();
     }
 
-    for (const path of ['/unknown?go-get=1', '/docs/subrouter']) {
+    for (const path of ['/unknown?go-get=1', '/docs/subrouter', '/branding/brand-sheet.png']) {
       const response = await request(path);
       assert.equal(response.status, 404, path);
       assert.doesNotMatch(await response.text(), /go-import/);

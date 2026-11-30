@@ -1,0 +1,61 @@
+/* Odd Parts · Forest / Signal */
+
+:root {
+  color-scheme: light;
+  --op-ink: #142420;
+  --op-white: #F6F8FB;
+  --op-forest: #172724;
+  --op-chalk: #F2F4F7;
+  --op-teal: #4F917C;
+  --op-signal: #FF9D61;
+  --op-copper: #DB765A;
+  --op-steel: #8DACC0;
+  --op-font-sans: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  --op-font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --op-background: #F2F4F7;
+  --op-surface: #F6F8FB;
+  --op-text: #142420;
+  --op-muted: #495851;
+  --op-link: #285F4E;
+  --op-border: #ADB8B5;
+  --op-focus: #97451F;
+  --op-code-bg: #E2E6EC;
+  --op-code-text: #263D35;
+  --op-action-bg: #285F4E;
+  --op-action-text: #F6F8FB;
+  --op-art-bg: #E2E6EC;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --op-background: #172724;
+    --op-surface: #213732;
+    --op-text: #F6F8FB;
+    --op-muted: #C1D0CB;
+    --op-link: #A5D0AC;
+    --op-border: #58746A;
+    --op-focus: #FF9D61;
+    --op-code-bg: #2B433B;
+    --op-code-text: #E8ECEE;
+    --op-action-bg: #FF9D61;
+    --op-action-text: #142420;
+    --op-art-bg: #364D45;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --op-background: #172724;
+  --op-surface: #213732;
+  --op-text: #F6F8FB;
+  --op-muted: #C1D0CB;
+  --op-link: #A5D0AC;
+  --op-border: #58746A;
+  --op-focus: #FF9D61;
+  --op-code-bg: #2B433B;
+  --op-code-text: #E8ECEE;
+  --op-action-bg: #FF9D61;
+  --op-action-text: #142420;
+  --op-art-bg: #364D45;
+}

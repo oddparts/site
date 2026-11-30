@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Odd Parts OP stamp</title>
+  <g transform="translate(0 0) scale(1.0)">
+    <path d="M28 18 H188 L238 68 V228 Q238 238 228 238 H28 Q18 238 18 228 V28 Q18 18 28 18Z" fill="#142420" stroke="#F6F8FB" stroke-width="10" stroke-linejoin="round" />
+    <path fill="#F6F8FB" fill-rule="evenodd" d="M40 133 L63 97 H105 L128 133 L105 169 H63Z M61 133 L73 151 H95 L107 133 L95 115 H73Z M141 97 H178 C205 97 216 110 216 127 C216 146 203 155 180 155 H161 V169 H141Z M161 115 V137 H179 C190 137 196 133 196 126 C196 119 191 115 179 115Z" />
+  </g>
+</svg>

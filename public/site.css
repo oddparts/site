@@ -1,18 +1,121 @@
-:root {
-  color-scheme: light dark;
-  font: 1.0625rem/1.6 system-ui, sans-serif;
+body {
+  margin: 0;
+  background: var(--op-background);
+  color: var(--op-text);
+  font: 1rem/1.6 var(--op-font-sans);
+}
+
+.site-shell {
+  width: min(60rem, 100% - 2rem);
+  margin-inline: auto;
+}
+
+a {
+  color: var(--op-link);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--op-focus);
+  outline-offset: 4px;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--op-border);
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--op-text);
+  font-weight: 700;
+  text-decoration: none;
 }
 
 main {
-  margin: 4rem auto;
-  max-width: 42rem;
-  padding: 0 1.25rem;
+  padding-block: clamp(1rem, 4vw, 2.5rem);
 }
 
-h1 {
+.panel,
+.project-card {
+  border: 1px solid var(--op-border);
+  border-radius: 0.85rem;
+  background: var(--op-surface);
+}
+
+.panel {
+  padding: clamp(1.25rem, 5vw, 3rem);
+}
+
+.intro {
+  margin-bottom: 2rem;
+}
+
+.intro img {
+  display: block;
+  width: min(100%, 31rem);
+  height: auto;
+}
+
+.intro p {
+  color: var(--op-muted);
+  font-size: clamp(1rem, 3vw, 1.25rem);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
   line-height: 1.1;
 }
 
+main p {
+  margin: 0.75rem 0 0;
+}
+
+.project-grid,
+.project-links {
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.75rem;
+}
+
+.project-card {
+  padding: 1.25rem;
+}
+
+.project-card p {
+  color: var(--op-muted);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
 code {
+  border-radius: 0.25rem;
+  background: var(--op-code-bg);
+  color: var(--op-code-text);
+  font-family: var(--op-font-mono);
   overflow-wrap: anywhere;
+  padding: 0.15em 0.3em;
+}
+
+.site-footer {
+  padding: 1rem 0 2rem;
+  border-top: 1px solid var(--op-border);
 }

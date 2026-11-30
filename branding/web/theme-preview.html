@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Odd Parts theme preview</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--op-background); color: var(--op-text); font: 1rem/1.6 var(--op-font-sans); }
+    main { width: min(68rem, 100% - 2rem); margin-inline: auto; }
+    a { color: var(--op-link); text-underline-offset: .2em; }
+    :focus-visible { outline: 2px solid var(--op-focus); outline-offset: 4px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--op-border); }
+    header a { display: flex; align-items: center; gap: .5rem; font-weight: 700; text-decoration: none; color: var(--op-text); }
+    header img { display: block; }
+    label { color: var(--op-muted); }
+    select { padding: .3rem .4rem; background: var(--op-surface); color: var(--op-text); border: 1px solid currentColor; border-radius: .3rem; font: inherit; }
+    .hero { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: clamp(.75rem, 4vw, 4rem); padding: clamp(1rem, 4vw, 3rem); margin-block: clamp(1rem, 4vw, 3rem); border: 1px solid var(--op-border); border-radius: 1.25rem; background: var(--op-surface); }
+    .hero img { display: block; width: 100%; height: auto; border-radius: .875rem; background: var(--op-art-bg); }
+    h1 { font-size: clamp(2.75rem, 8vw, 5.5rem); line-height: .98; letter-spacing: -.055em; margin: 0; }
+    p { margin-block: 1rem; }
+    .muted { color: var(--op-muted); }
+    .action { display: inline-block; padding: .5rem .875rem; border-radius: .375rem; background: var(--op-action-bg); color: var(--op-action-text); font-weight: 650; }
+    code { font-family: var(--op-font-mono); }
+    .code-example { display: block; max-width: 100%; overflow: auto; white-space: nowrap; padding: .625rem .75rem; margin-top: 1.25rem; border-radius: .375rem; background: var(--op-code-bg); color: var(--op-code-text); }
+    footer { border-top: 1px solid var(--op-border); padding: 1rem 0 2rem; }
+    @media (max-width: 40rem) {
+      .hero { grid-template-columns: 1fr; }
+      .hero img { max-width: 25rem; margin-inline: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../brand-sheet.png"><img src="favicon.svg" width="36" height="36" alt="">Odd Parts</a>
+      <label>Theme
+        <select id="theme">
+          <option value="">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </header>
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <h1 id="name">Odd Parts</h1>
+        <p class="muted">Open-source tools and Go modules.</p>
+        <a class="action" href="https://github.com/oddparts">Browse GitHub</a>
+        <code class="code-example">oddparts.dev/&lt;module&gt;</code>
+      </div>
+      <img src="../logos/odd-parts-bin.svg" width="420" height="312" alt="Parts bin filled with electronics and stamped OP">
+    </section>
+    <footer><a href="../README.md">Usage guide</a></footer>
+  </main>
+  <script>
+    const select = document.querySelector('#theme');
+    const applyTheme = () => {
+      if (select.value) {
+        document.documentElement.dataset.theme = select.value;
+      } else {
+        delete document.documentElement.dataset.theme;
+      }
+    };
+    select.addEventListener('change', applyTheme);
+    applyTheme();
+  </script>
+</body>
+</html>

@@ -2,9 +2,18 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { parse } from 'smol-toml';
 
 const domain = 'oddparts.dev';
+const brandAssets = [
+  'web/theme.css',
+  'web/favicon.ico',
+  'web/favicon.svg',
+  'web/apple-touch-icon.png',
+  'web/social-oddparts-dev.png',
+  'logos/odd-parts-lockup-light.svg',
+  'logos/odd-parts-lockup-dark.svg',
+];
 const links = { src: 'Source', releases: 'Releases', docs: 'Docs', issues: 'Issues' };
 const fields = new Set(['repo', 'description', 'go', 'command', 'releases', 'docs', 'issues']);
-const reserved = new Set(['index', '404', ...Object.keys(links)]);
+const reserved = new Set(['index', '404', 'branding', ...Object.keys(links)]);
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const commandPattern = /^[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*$/;
 
@@ -27,9 +36,26 @@ function page(title, body, metadata = '') {
 <meta charset="utf-8">
 ${metadata}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)}</title>
+<meta property="og:title" content="${escape(title)}">
+<meta property="og:image" content="https://${domain}/branding/web/social-oddparts-dev.png">
+<meta property="og:image:alt" content="Odd Parts wordmark and a bin of electronics">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/branding/web/favicon.ico" sizes="any">
+<link rel="icon" href="/branding/web/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/branding/web/apple-touch-icon.png">
+<link rel="stylesheet" href="/branding/web/theme.css">
 <link rel="stylesheet" href="/site.css">
 </head>
-<body><main>${body}</main></body>
+<body>
+<div class="site-shell">
+<header class="site-header">
+  <a class="site-brand" href="/"><img src="/branding/web/favicon.svg" width="32" height="32" alt="">Odd Parts</a>
+  <a href="https://github.com/oddparts">GitHub</a>
+</header>
+<main>${body}</main>
+<footer class="site-footer"><a href="https://github.com/oddparts/site#add-a-project">Add a project</a></footer>
+</div>
+</body>
 </html>
 `;
 }
@@ -68,11 +94,18 @@ export function render(catalog) {
       redirects.push(`/${slug}/* /${slug} 200`);
     }
     const install = entry.command ? `<p><code>go install ${module}/${entry.command}@latest</code></p>` : '';
-    pages.set(`${slug}.html`, page(`${slug} · Odd Parts`, `<p><a href="/">Odd Parts</a></p><h1>${slug}</h1><p>${escape(entry.description)}</p>${install}<ul>${navigation}</ul>`, metadata));
-    index.push(`<li><a href="/${slug}">${slug}</a> — ${escape(entry.description)}</li>`);
+    pages.set(`${slug}.html`, page(`${slug} · Odd Parts`, `<article class="panel"><h1>${slug}</h1><p>${escape(entry.description)}</p>${install}<ul class="project-links">${navigation}</ul></article>`, metadata));
+    index.push(`<li class="project-card"><h3><a href="/${slug}">${slug}</a></h3><p>${escape(entry.description)}</p></li>`);
   }
-  pages.set('index.html', page('Odd Parts', `<h1>Odd Parts</h1><p>Open-source tools and projects.</p><ul>${index.join('')}</ul>`));
-  pages.set('404.html', page('Not found · Odd Parts', '<h1>Not found</h1><p><a href="/">Back to Odd Parts</a></p>'));
+  pages.set('index.html', page('Odd Parts', `<div class="panel intro">
+<h1><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="/branding/logos/odd-parts-lockup-dark.svg">
+  <img src="/branding/logos/odd-parts-lockup-light.svg" width="740" height="200" alt="Odd Parts">
+</picture></h1>
+<p>Open-source tools and Go modules.</p>
+</div>
+<section aria-labelledby="projects"><h2 id="projects">Projects</h2><ul class="project-grid">${index.join('')}</ul></section>`));
+  pages.set('404.html', page('Not found · Odd Parts', '<div class="panel"><h1>Not found</h1><p><a href="/">Back to Odd Parts</a></p></div>'));
   pages.set('_redirects', `${redirects.join('\n')}\n`);
   return pages;
 }
@@ -91,5 +124,8 @@ if (process.argv[1] && import.meta.filename === process.argv[1]) {
   await rm(output, { recursive: true, force: true });
   await mkdir(output);
   await cp(assets, output, { recursive: true });
+  for (const asset of brandAssets) {
+    await cp(`${root}/branding/${asset}`, `${output}/branding/${asset}`);
+  }
   await Promise.all([...pages].map(([name, html]) => writeFile(`${output}/${name}`, html)));
 }

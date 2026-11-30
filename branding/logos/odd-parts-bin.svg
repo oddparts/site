@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="312" viewBox="46 103 420 312" role="img" aria-labelledby="title">
+  <title id="title">Odd Parts full bin</title>
+  <g>
+    <g transform="translate(0,-10)">
+      <g transform="translate(512,0) scale(-1,1)">
+        <path d="M 64,231 L 172,170 Q 179,166 191,168 L 438,205 Q 449,207 451,216 L 344,292 Z" fill="#213c34" stroke="#142420" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 72,229 L 175,174 Q 181,171 192,173 L 438,210 L 429,222 L 187,184 L 95,236 Z" fill="#90b9ae" />
+        <path d="M 90,222 L 181,175 Q 186,174 192,175 L 417,210" fill="none" stroke="#c2d8d4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 96,230 L 186,185 L 425,222 L 412,230 L 186,194 L 112,234 Z" fill="#46806d" />
+        <path d="M 119,232 L 190,197 L 426,230 L 345,275 Z" fill="#2f564a" />
+        <path d="M 119,235 L 136,223 L 212,226 L 343,244 L 390,234 L 412,240 L 346,273 Z" fill="#213c34" />
+        <g transform="translate(151,132) matrix(0.96 0.16 0.23 0.83 0 0)">
+          <path d="M 5,1 H 169 Q 176,1 176,8 V 119 H 140 V 135 H 44 V 119 H 5 Z" fill="#52745a" stroke="#142420" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 0,4 Q 0,0 5,0 H 165 Q 171,0 171,6 V 113 H 136 V 130 H 39 V 113 H 0 Z" fill="#7DAC83" stroke="#142420" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 13,8 H 158 M 12,15 V 100" fill="none" stroke="#afcbb4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 9,112 H 43 V 126 H 131 V 112 H 164" fill="none" stroke="#52745a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 48,117 V 126" fill="none" stroke="#fbc19f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 58,117 V 126" fill="none" stroke="#fbc19f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 68,117 V 126" fill="none" stroke="#fbc19f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 78,117 V 126" fill="none" stroke="#fbc19f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 88,117 V 126" fill="none" stroke="#fbc19f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 98,117 V 126" fill="none" stroke="#fbc19f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 108,117 V 126" fill="none" stroke="#fbc19f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 118,117 V 126" fill="none" stroke="#fbc19f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 128,117 V 126" fill="none" stroke="#fbc19f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 46,35 H 56 M 104,35 H 114" fill="none" stroke="#c7d6e0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 46,47 H 56 M 104,47 H 114" fill="none" stroke="#c7d6e0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 46,59 H 56 M 104,59 H 114" fill="none" stroke="#c7d6e0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 46,71 H 56 M 104,71 H 114" fill="none" stroke="#c7d6e0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 54,25 H 104 Q 108,25 108,29 V 74 Q 108,78 104,78 H 55 Q 51,78 51,74 V 29 Q 51,25 54,25 Z" fill="#142420" />
+          <path d="M 58,33 H 98 V 70 H 58 Z" fill="#8DACC0" />
+          <path d="M 60,35 H 93" fill="none" stroke="#c9d7e2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="65" cy="42" rx="3.8" ry="3.8" fill="#c7d6e0" />
+          <path d="M 28,90 H 46 L 55,100 H 109 L 123,86 H 153 M 115,59 H 124 L 136,48 H 153 M 114,35 H 126 L 138,24 H 153" fill="none" stroke="#a7c7ad" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="153" cy="24" rx="4" ry="4" fill="#c7d6e0" />
+          <ellipse cx="153" cy="48" rx="4" ry="4" fill="#c7d6e0" />
+          <ellipse cx="152" cy="86" rx="4" ry="4" fill="#c7d6e0" />
+          <path d="M 14,26 H 35 V 61 H 14 Z" fill="#647e8a" stroke="#142420" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 19,34 H 30 M 19,44 H 30 M 19,54 H 30" fill="none" stroke="#d6e1e9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 4,-4 H -17 L -25,3 H -9 V 123 H 2 Z" fill="#b2c7d5" stroke="#142420" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -5,10 V 110" fill="none" stroke="#d6e1e9" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <ellipse cx="366" cy="243" rx="46" ry="14" fill="#213c34" />
+        <g transform="translate(367,200) rotate(13)">
+          <path d="M -24,-30 H -32 L -39,-22 M 24,-30 H 32 L 39,-22" fill="none" stroke="#142420" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -24,-30 H -32 L -39,-22 M 24,-30 H 32 L 39,-22" fill="none" stroke="#c7d6e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -24,-11 H -32 L -39,-3 M 24,-11 H 32 L 39,-3" fill="none" stroke="#142420" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -24,-11 H -32 L -39,-3 M 24,-11 H 32 L 39,-3" fill="none" stroke="#c7d6e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -24,8 H -32 L -39,16 M 24,8 H 32 L 39,16" fill="none" stroke="#142420" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -24,8 H -32 L -39,16 M 24,8 H 32 L 39,16" fill="none" stroke="#c7d6e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -24,27 H -32 L -39,35 M 24,27 H 32 L 39,35" fill="none" stroke="#142420" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -24,27 H -32 L -39,35 M 24,27 H 32 L 39,35" fill="none" stroke="#c7d6e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -22,-44 H -8 Q -6,-37 1,-37 Q 7,-37 10,-44 H 23 Q 29,-44 29,-38 V 44 Q 29,49 23,49 H -22 Z" fill="#536b73" stroke="#142420" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -25,-40 H -11 Q -10,-32 -2,-32 Q 6,-32 7,-40 H 20 Q 25,-40 25,-35 V 42 Q 25,46 20,46 H -20 Q -25,46 -25,42 Z" fill="#99b4c6" stroke="#142420" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -17,-22 V 31" fill="none" stroke="#cbd9e3" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="-8" cy="-17" rx="3.8" ry="3.8" fill="#142420" />
+        </g>
+        <path d="M 119,230 C 127,208 133,190 151,193 C 169,195 167,217 176,232 L 188,244" fill="none" stroke="#142420" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 119,230 C 127,208 133,190 151,193 C 169,195 167,217 176,232 L 188,244" fill="none" stroke="#a6c6ac" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 119,229 L 116,236" fill="none" stroke="#142420" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 119,229 L 116,236" fill="none" stroke="#b2c7d5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 209,230 C 189,248 151,237 149,214 C 146,190 171,180 189,190 C 211,202 211,223 195,230 C 183,236 166,229 163,217 C 160,204 173,198 182,203 C 194,209 191,219 185,223 L 177,232" fill="none" stroke="#142420" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 209,230 C 189,248 151,237 149,214 C 146,190 171,180 189,190 C 211,202 211,223 195,230 C 183,236 166,229 163,217 C 160,204 173,198 182,203 C 194,209 191,219 185,223 L 177,232" fill="none" stroke="#DB765A" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 153,211 C 151,193 172,185 187,193 M 166,212 C 167,205 174,202 181,206" fill="none" stroke="#e4a08e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 177,232 L 170,237" fill="none" stroke="#142420" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 177,232 L 170,237" fill="none" stroke="#b2c7d5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+        <g transform="translate(205,207) matrix(0.94 0.14 -0.22 0.86 0 0)">
+          <path d="M 3,1 H 149 L 157,9 V 53 H 89 L 85,46 H 78 L 74,53 H 2 L -3,46 V 4 Z" fill="#58707a" stroke="#142420" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -3,0 H 147 L 151,5 V 46 H 87 L 83,40 H 76 L 72,46 H -3 Z" fill="#8DACC0" stroke="#142420" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 4,6 H 143" fill="none" stroke="#c9d7e2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 11,11 h 23 v 19 h -23 Z" fill="#142420" />
+          <path d="M 15,15 h 12" fill="none" stroke="#c9d7e2" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 45,11 h 23 v 19 h -23 Z" fill="#142420" />
+          <path d="M 49,15 h 12" fill="none" stroke="#c9d7e2" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 79,11 h 23 v 19 h -23 Z" fill="#142420" />
+          <path d="M 83,15 h 12" fill="none" stroke="#c9d7e2" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 113,11 h 23 v 19 h -23 Z" fill="#142420" />
+          <path d="M 117,15 h 12" fill="none" stroke="#c9d7e2" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 11,36 v 9" fill="none" stroke="#fbc19f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 20,36 v 9" fill="none" stroke="#fbc19f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 29,36 v 9" fill="none" stroke="#fbc19f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 38,36 v 9" fill="none" stroke="#fbc19f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 47,36 v 9" fill="none" stroke="#fbc19f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 56,36 v 9" fill="none" stroke="#fbc19f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 65,36 v 9" fill="none" stroke="#fbc19f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 92,36 v 9" fill="none" stroke="#fbc19f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 101,36 v 9" fill="none" stroke="#fbc19f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 110,36 v 9" fill="none" stroke="#fbc19f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 119,36 v 9" fill="none" stroke="#fbc19f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 128,36 v 9" fill="none" stroke="#fbc19f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 137,36 v 9" fill="none" stroke="#fbc19f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <ellipse cx="140" cy="242" rx="39" ry="12" fill="#213c34" />
+        <g transform="translate(132,222) rotate(9)">
+          <path d="M -29,0 L -15,-18 H 16 L 30,0 V 10 L 16,28 H -15 L -29,10 Z" fill="#9c6a46" stroke="#142420" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="0" cy="0" rx="13" ry="9" fill="#213c34" />
+          <path d="M -29,0 L -15,-18 H 16 L 30,0 L 16,18 H -15 Z M 12,0 A 12,8 0 1 0 -12,0 A 12,8 0 1 0 12,0 Z" fill="#FF9D61" fill-rule="evenodd" stroke="#142420" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -20,-4 L -11,-13 H 11" fill="none" stroke="#fbc19f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <ellipse cx="379" cy="242" rx="31" ry="10" fill="#213c34" />
+        <g transform="translate(385,231) rotate(-113)">
+          <path d="M -7,1 H 8 V 36 L 4,44 H -4 L -7,36 Z" fill="#b2c7d5" stroke="#142420" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -6,14 L 7,11 M -6,23 L 7,20 M -6,32 L 7,29" fill="none" stroke="#647e8a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -14,-5 Q 0,-12 14,-5 V 5 Q 0,13 -14,5 Z" fill="#647e8a" stroke="#142420" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -14,-5 C -14,-14 14,-14 14,-5 C 14,3 -14,3 -14,-5 Z" fill="#b2c7d5" stroke="#142420" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -6,-8 L 6,-4" fill="none" stroke="#142420" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g transform="translate(369,253) rotate(-18)">
+          <path d="M -25,1 L -20,0 H 18 L 24,4" fill="none" stroke="#142420" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -25,1 L -20,0 H 18 L 24,4" fill="none" stroke="#d6e1e9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -13,-7 H 12 Q 16,-7 16,-3 V 3 Q 16,7 12,7 H -13 Q -17,7 -17,3 V -3 Q -17,-7 -13,-7 Z" fill="#ea925b" stroke="#142420" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -9,-5 V 5 M -2,-5 V 5" fill="none" stroke="#9c6a46" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 8,-5 V 5" fill="none" stroke="#142420" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <path d="M 343,273 L 449,211 L 433,320 Q 431,329 422,335 L 343,393 Q 331,400 316,395 Z" fill="#325c4f" stroke="#142420" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 354,289 L 437,240 L 427,315 Q 425,321 419,326 L 342,381 Z" fill="#325c4f" />
+        <path d="M 357,365 L 414,323 Q 419,320 420,314 L 428,260" fill="none" stroke="#407665" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 365,309 L 369,288 M 382,296 L 387,277 M 400,284 L 404,266" fill="none" stroke="#407665" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 64,237 L 345,279 L 330,384 Q 328,395 315,394 L 105,361 Q 92,359 89,346 Z" fill="#4F917C" stroke="#142420" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 73,254 L 337,295 L 334,305 L 76,265 Z" fill="#325c4f" />
+        <path d="M 100,337 Q 102,346 111,348 L 317,380" fill="none" stroke="#74a898" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 81,270 L 96,324 M 330,312 L 322,366" fill="none" stroke="#74a898" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 63,228 L 344,270 L 444,210 Q 453,207 453,216 L 452,229 Q 452,235 447,238 L 345,295 L 65,252 Q 59,251 58,244 L 57,235 Q 57,229 63,228 Z" fill="#90b9ae" stroke="#142420" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 345,278 L 447,217 L 446,228 L 345,289 Z" fill="#46806d" />
+        <path d="M 70,236 L 344,278 L 440,220" fill="none" stroke="#c2d8d4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 344,277 L 344,287" fill="none" stroke="#142420" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(203,298) matrix(1 -0.153 0 1 0 0)">
+        <path d="M 2,0 H 180 L 203,17 V 75 H 0 V 3 Q 0,0 2,0 Z" fill="#142420" />
+        <path d="M 6,6 H 177 L 197,21 V 69 H 6 Z" fill="none" stroke="#74a898" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 16,38 L 35,11 H 69 L 88,38 L 69,64 H 35 Z M 36,38 L 45,51 H 59 L 68,38 L 59,25 H 45 Z" fill="#F6F8FB" fill-rule="evenodd" />
+        <path d="M 101,11 H 147 C 171,11 181,20 181,33 C 181,49 166,53 148,53 H 120 V 64 H 101 Z M 120,24 V 40 H 146 C 156,40 162,38 162,32 C 162,26 156,24 146,24 Z" fill="#F6F8FB" fill-rule="evenodd" />
+      </g>
+      <ellipse cx="414" cy="316" rx="2.8" ry="2.8" fill="#a2c4bc" />
+      <ellipse cx="189" cy="351" rx="2.8" ry="2.8" fill="#a2c4bc" />
+    </g>
+  </g>
+</svg>

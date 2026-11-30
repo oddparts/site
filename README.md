@@ -35,11 +35,25 @@ The tests exercise the generated site through the local Cloudflare runtime.
 No credentials are needed. Use `odd.parts` for friendly links and
 `oddparts.dev` for Go imports, `go install`, and automation.
 
+## Update the brand kit
+
+`branding/` holds the supplied [brand kit](branding/README.md), including
+the design reference and GitHub artwork. The build copies only the web
+assets listed in `build.mjs`, keeping their paths relative to `branding/`.
+For a new kit, replace its files there, keep the paths used by the site,
+and run `npm test` and `npm run dev`. If an asset moves, update the asset
+list and the HTML that refers to it. Keep layout changes in `public/site.css`
+so a kit update can replace `branding/web/theme.css` without a merge.
+
 ## Publish or roll back
 
-Build from a reviewed source commit with a clean working tree. Hosting owns
-the domain attachment and redirect rules separately from the Wrangler config.
-An operator with Worker access uploads and promotes the assets:
+After a merge, the production workflow waits for the site check on `main`,
+then builds and publishes that revision. It verifies the public homepage and
+stylesheet. PR checks don't get Cloudflare credentials. Hosting owns the
+domain attachment and redirect rules separately from the Wrangler config.
+
+For a manual recovery, an operator with Worker access can upload and promote
+the assets from a reviewed source commit with a clean working tree:
 
 ```sh
 npm ci
