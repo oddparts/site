@@ -36,6 +36,7 @@ test('Wrangler serves the branded site, Go discovery, shortcuts and misses', { t
     assert.equal(home.status, 200);
     const homepage = await home.text();
     assert.match(homepage, /href="\/subrouter"/);
+    assert.doesNotMatch(homepage, /Add a project|#add-a-project/);
     assert.ok(homepage.includes('<source media="(prefers-color-scheme: dark)" srcset="/branding/logos/odd-parts-lockup-dark.svg">'));
     assert.ok(homepage.includes('content="https://oddparts.dev/branding/web/social-oddparts-dev.png"'));
 

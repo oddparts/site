@@ -114,8 +114,3 @@ code {
   overflow-wrap: anywhere;
   padding: 0.15em 0.3em;
 }
-
-.site-footer {
-  padding: 1rem 0 2rem;
-  border-top: 1px solid var(--op-border);
-}

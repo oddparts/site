@@ -53,7 +53,6 @@ ${metadata}<meta name="viewport" content="width=device-width, initial-scale=1">
   <a href="https://github.com/oddparts">GitHub</a>
 </header>
 <main>${body}</main>
-<footer class="site-footer"><a href="https://github.com/oddparts/site#add-a-project">Add a project</a></footer>
 </div>
 </body>
 </html>
