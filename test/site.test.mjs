@@ -17,6 +17,21 @@ description = "Tools & widgets"
   assert.equal(pages.get('_redirects'), '/src/widget https://github.com/oddparts/widget 302\n');
 });
 
+test('catalog lists more than one project in slug order', () => {
+  const pages = render(`
+[widget]
+repo = "https://github.com/oddparts/widget.git"
+description = "Widgets"
+
+[gadget]
+repo = "https://github.com/oddparts/gadget.git"
+description = "Gadgets"
+`);
+  const index = pages.get('index.html');
+  assert.ok(index.indexOf('/gadget') < index.indexOf('/widget'));
+  assert.ok(pages.has('gadget.html') && pages.has('widget.html'));
+});
+
 test('catalog rejects reserved routes and non-HTTPS destinations', () => {
   assert.throws(() => render('[src]'), /reserved project slug/);
   assert.throws(() => render('[branding]'), /reserved project slug/);

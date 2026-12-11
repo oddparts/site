@@ -63,7 +63,7 @@ export function render(catalog) {
   const pages = new Map();
   const redirects = [];
   const index = [];
-  for (const [slug, entry] of Object.entries(parse(catalog)).sort()) {
+  for (const [slug, entry] of Object.entries(parse(catalog)).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     if (!slugPattern.test(slug) || reserved.has(slug)) throw new Error(`Invalid or reserved project slug: ${slug}`);
     if (!entry || typeof entry !== 'object' || Array.isArray(entry) || Object.keys(entry).some((field) => !fields.has(field))) {
       throw new Error(`Invalid project fields: ${slug}`);
