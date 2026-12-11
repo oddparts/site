@@ -3,3 +3,9 @@ repo = "https://github.com/oddparts/subrouter.git"
 description = "Route coding-agent requests across accounts."
 go = true
 releases = "https://github.com/oddparts/subrouter/releases"
+
+[unifi-emu]
+repo = "https://github.com/oddparts/unifi-emu.git"
+description = "Fake UniFi devices that speak the inform protocol, for integration tests."
+go = true
+releases = "https://github.com/oddparts/unifi-emu/releases"
