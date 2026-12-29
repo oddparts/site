@@ -140,6 +140,9 @@ if (process.argv[1] && import.meta.filename === process.argv[1]) {
   const pages = render(await readFile(`${root}/projects.toml`, 'utf8'));
   const table = compatibility(JSON.parse(await readFile(`${root}/data/unifi-compat.json`, 'utf8')));
   pages.set('unifi.html', page('UniFi tools · Odd Parts', (await readFile(`${root}/pages/unifi.html`, 'utf8')).replace('{{compatibility}}', () => table)));
+  if (process.env.DRAFTS === '1') {
+    pages.set('unifi-comparison.html', page('UniFi providers compared · Odd Parts', await readFile(`${root}/drafts/unifi-comparison.html`, 'utf8'), '<meta name="robots" content="noindex">\n'));
+  }
   for (const asset of await readdir(assets)) {
     const path = asset.replace(/\.html$/, '');
     if (pages.has(asset) || pages.has(`${path}.html`) || reserved.has(path)) {

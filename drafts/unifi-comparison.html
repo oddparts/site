@@ -1,0 +1,85 @@
+<!-- Not published. Publish only once the provider's lifecycle and untouched-setting tests pass for every resource.
+     Recheck every fact and the date first. To publish: move this file to pages/ and drop the DRAFTS check in build.mjs. -->
+<article class="panel prose">
+<h1>UniFi providers compared</h1>
+<p>Four OpenTofu and Terraform providers for UniFi are in use. We make one of them, so check the sources. Facts are as of 29 December 2026.</p>
+
+<h2>Which one to pick</h2>
+<ul>
+<li><strong>ubiquiti-community/unifi</strong> if you want the most used provider that is still actively developed.</li>
+<li><strong>BadgerOps/unifi</strong> if you want Ubiquiti's official API wherever it reaches, and your needs fit its smaller set of resources.</li>
+<li><strong>filipowm/unifi</strong> if you already use it, or you use Pulumi, whose UniFi provider is built from it.</li>
+<li><strong>oddparts/unifi</strong> if people also change the network in the UniFi UI and you want ubitofu to bring those changes into your code.</li>
+</ul>
+
+<h2>Side by side</h2>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">ubiquiti-community</th><th scope="col">filipowm</th><th scope="col">BadgerOps</th><th scope="col">oddparts</th></tr></thead>
+<tbody>
+<tr><th scope="row">Latest release</th>
+<td><a href="https://github.com/ubiquiti-community/terraform-provider-unifi/releases/tag/v0.70.2">0.70.2</a>, 15 Dec 2026</td>
+<td><a href="https://github.com/filipowm/terraform-provider-unifi/releases/tag/v1.1.0">1.1.0</a>, 2 Jul 2026</td>
+<td><a href="https://github.com/BadgerOps/terraform-provider-unifi/releases/tag/v0.7.1">0.7.1</a>, 13 Dec 2026</td>
+<td><a href="https://github.com/oddparts/terraform-provider-unifi/releases/tag/v0.118.3">0.118.3</a>, 23 Dec 2026</td></tr>
+<tr><th scope="row">API</th>
+<td>The one the UniFi UI uses. Ubiquiti does not document it.</td>
+<td>The same undocumented API</td>
+<td><a href="https://github.com/BadgerOps/terraform-provider-unifi#current-scope">Mostly the official one</a>. The undocumented one for port forwards, DHCP reservations, settings and switch ports.</td>
+<td>The same undocumented API</td></tr>
+<tr><th scope="row">Resources</th>
+<td><a href="https://github.com/ubiquiti-community/terraform-provider-unifi/tree/v0.70.2/docs/resources">34</a></td>
+<td><a href="https://github.com/filipowm/terraform-provider-unifi/tree/v1.1.0/docs/resources">40</a>, 20 of them one settings page each</td>
+<td><a href="https://github.com/BadgerOps/terraform-provider-unifi/tree/v0.7.1/docs/resources">19</a></td>
+<td><a href="https://github.com/oddparts/terraform-provider-unifi/tree/v0.118.3/docs/resources">39</a></td></tr>
+<tr><th scope="row">Network 11</th>
+<td><a href="https://github.com/ubiquiti-community/terraform-provider-unifi/releases/tag/v0.70.0">Supported since 0.70.0</a></td>
+<td>We found no statement</td>
+<td><a href="https://github.com/BadgerOps/terraform-provider-unifi/blob/v0.7.1/CHANGELOG.md">Checked by its author on 11.1.61</a></td>
+<td><a href="https://github.com/oddparts/terraform-provider-unifi#supported-versions">Tested on 11.1.61</a> and 10.6.109</td></tr>
+<tr><th scope="row">Settings your code does not mention</th>
+<td>Kept. <a href="https://github.com/ubiquiti-community/terraform-provider-unifi/issues/544">Reworked in 0.62 to 0.64</a>.</td>
+<td>Can be reset on update: <a href="https://github.com/filipowm/terraform-provider-unifi/issues/201">open issue 201</a></td>
+<td>Kept for networks and WiFi <a href="https://github.com/BadgerOps/terraform-provider-unifi/blob/main/CHANGELOG.md">after 0.7.1</a>, not released yet</td>
+<td>Kept from the next release on</td></tr>
+<tr><th scope="row">OpenTofu registry</th>
+<td><a href="https://search.opentofu.org/provider/ubiquiti-community/unifi/latest">Yes</a></td>
+<td><a href="https://search.opentofu.org/provider/filipowm/unifi/latest">Yes</a></td>
+<td><a href="https://search.opentofu.org/provider/badgerops/unifi/latest">Yes</a></td>
+<td>No. OpenTofu needs the full address, <code>registry.terraform.io/oddparts/unifi</code>.</td></tr>
+<tr><th scope="row">GitHub stars</th><td>182</td><td>70</td><td>13</td><td>0</td></tr>
+</tbody></table></div>
+
+<h2>Where the others are stronger</h2>
+<h3>ubiquiti-community/unifi</h3>
+<ul>
+<li>Far more people run it, so more problems are found and reported.</li>
+<li>It has a resource for a single switch port, <code>unifi_device_port</code>, and one for traffic matching lists. Ours sets ports only through <code>unifi_device</code>.</li>
+<li>It sets a WAN's PPPoE login and its third and fourth DNS server. Ours does not.</li>
+</ul>
+<h3>filipowm/unifi</h3>
+<ul>
+<li>It has its own resource for each settings page, and can upload files for a guest portal.</li>
+<li>The Pulumi provider for UniFi <a href="https://github.com/filipowm/terraform-provider-unifi/issues/106">follows it</a>.</li>
+</ul>
+<h3>BadgerOps/unifi</h3>
+<ul>
+<li>Ubiquiti documents the API most of it uses, so a controller update is less likely to break it. The other three depend on an API that changes without notice.</li>
+<li>It has more ways to look things up: switch stacks, link aggregation groups and DPI applications among them.</li>
+</ul>
+
+<h2>Where ours is stronger</h2>
+<ul>
+<li><a href="/ubitofu">ubitofu</a> works with it: changes made in the UniFi UI are written into your code.</li>
+<li>Its fields come from the controller's own definitions, and how the controller treats them is measured on real controllers.</li>
+<li>If the controller accepts a value and stores something else, the update fails and names the attribute. This comes with the next release.</li>
+<li>It manages OSPF routers, DPI groups, hotspot packages and scheduled tasks, which none of the other three does.</li>
+</ul>
+
+<h2>Where ours is weaker</h2>
+<ul>
+<li>It has very few users outside this project, and one maintainer.</li>
+<li>The API it uses can change without notice. We use it because the official one has no port forwards, NAT, routes, switch port profiles, DHCP reservations or site settings.</li>
+<li>Moving to it from another provider means renaming resources and arguments. <a href="https://github.com/oddparts/terraform-provider-unifi/blob/main/docs/guides/moving-from-another-provider.md">The guide</a> covers ubiquiti-community/unifi and paultyng/unifi.</li>
+</ul>
+<p>The original <a href="https://github.com/paultyng/terraform-provider-unifi">paultyng/unifi</a> is archived. Its last release was in March 2023.</p>
+</article>

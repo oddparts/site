@@ -48,6 +48,9 @@ tested with:
 node update-compat.mjs vX.Y.Z
 ```
 
+`drafts/unifi-comparison.html` compares the UniFi providers. It is not
+published. To read it, run `DRAFTS=1 npm run dev` and open `/unifi-comparison`.
+
 ## Update the brand kit
 
 `branding/` holds the supplied [brand kit](branding/README.md), including
