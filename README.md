@@ -48,6 +48,9 @@ tested with:
 node update-compat.mjs vX.Y.Z
 ```
 
+Between releases, `node update-compat.mjs nightly` shows the versions
+ubitofu's nightly tests last passed on.
+
 `drafts/unifi-comparison.html` compares the UniFi providers. It is not
 published. To read it, run `DRAFTS=1 npm run dev` and open `/unifi-comparison`.
 
