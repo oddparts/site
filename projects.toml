@@ -43,7 +43,7 @@ repo = "https://github.com/oddparts/go-unifi.git"
 description = "Go client for the UniFi Network controller API."
 about = [
   "Go types and methods for the API the UniFi UI itself uses, generated from the controller's own definitions. It has no dependencies outside the standard library.",
-  "The provider and ubitofu are built on it. It started as a fork of ubiquiti-community/go-unifi.",
+  "It started as a fork of ubiquiti-community/go-unifi. Its Patch methods write only the fields you set, and the controller keeps the rest. The provider and ubitofu are built on it.",
 ]
 suite = "unifi"
 go = true
