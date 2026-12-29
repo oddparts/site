@@ -12,8 +12,8 @@ const brandAssets = [
   'logos/odd-parts-lockup-dark.svg',
 ];
 const links = { src: 'Source', releases: 'Releases', docs: 'Docs', issues: 'Issues' };
-const fields = new Set(['repo', 'description', 'go', 'command', 'releases', 'docs', 'issues']);
-const reserved = new Set(['index', '404', 'branding', ...Object.keys(links)]);
+const fields = new Set(['repo', 'description', 'about', 'start', 'suite', 'go', 'command', 'releases', 'docs', 'issues']);
+const reserved = new Set(['index', '404', 'branding', 'unifi', 'unifi-comparison', ...Object.keys(links)]);
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const commandPattern = /^[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*$/;
 
@@ -59,6 +59,21 @@ ${metadata}<meta name="viewport" content="width=device-width, initial-scale=1">
 `;
 }
 
+// Turns ubitofu's compatibility lists into table rows, newest first.
+export function compatibility(releases) {
+  const rows = releases.map(({ ubitofu, list }) => {
+    if (list?.schema !== 1) throw new Error(`Unknown compatibility list schema for ubitofu ${ubitofu}`);
+    const networks = Object.values(list.controllers).map((image) => {
+      const version = /:(\d+\.\d+\.\d+)-/.exec(image)?.[1];
+      if (!version) throw new Error(`No UniFi Network version in ${image}`);
+      return version;
+    });
+    const cells = [networks.join(', '), list.provider, list.go_unifi].map((value) => `<td>${escape(value)}</td>`).join('');
+    return `<tr><th scope="row">${escape(ubitofu)}</th>${cells}</tr>`;
+  });
+  return `<table><thead><tr><th scope="col">ubitofu</th><th scope="col">UniFi Network</th><th scope="col">oddparts/unifi provider</th><th scope="col">go-unifi</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+}
+
 export function render(catalog) {
   const pages = new Map();
   const redirects = [];
@@ -71,6 +86,11 @@ export function render(catalog) {
     const repo = publicURL(entry.repo, `${slug}.repo`);
     if (repo.search || repo.hash) throw new Error(`${slug}.repo cannot contain a query or fragment`);
     if (typeof entry.description !== 'string' || !entry.description.trim()) throw new Error(`${slug}.description is required`);
+    if (entry.about !== undefined && (!Array.isArray(entry.about) || entry.about.some((text) => typeof text !== 'string'))) {
+      throw new Error(`${slug}.about must be a list of paragraphs`);
+    }
+    if (entry.start !== undefined && typeof entry.start !== 'string') throw new Error(`${slug}.start must be a string`);
+    if (entry.suite !== undefined && entry.suite !== 'unifi') throw new Error(`${slug}.suite must be "unifi"`);
     if (entry.go !== undefined && typeof entry.go !== 'boolean') throw new Error(`${slug}.go must be a boolean`);
     if (entry.command !== undefined && (!entry.go || typeof entry.command !== 'string' || !commandPattern.test(entry.command))) {
       throw new Error(`${slug}.command must be a Go package path relative to the module`);
@@ -93,7 +113,10 @@ export function render(catalog) {
       redirects.push(`/${slug}/* /${slug} 200`);
     }
     const install = entry.command ? `<p><code>go install ${module}/${entry.command}@latest</code></p>` : '';
-    pages.set(`${slug}.html`, page(`${slug} · Odd Parts`, `<article class="panel"><h1>${slug}</h1><p>${escape(entry.description)}</p>${install}<ul class="project-links">${navigation}</ul></article>`, metadata));
+    const about = (entry.about ?? []).map((text) => `<p>${escape(text)}</p>`).join('');
+    const start = entry.start ? `<pre><code>${escape(entry.start.trim())}</code></pre>` : '';
+    const suite = entry.suite ? '<p><a href="/unifi">How the UniFi tools fit together</a></p>' : '';
+    pages.set(`${slug}.html`, page(`${slug} · Odd Parts`, `<article class="panel"><h1>${slug}</h1><p>${escape(entry.description)}</p>${about}${start}${install}${suite}<ul class="project-links">${navigation}</ul></article>`, metadata));
     index.push(`<li class="project-card"><h3><a href="/${slug}">${slug}</a></h3><p>${escape(entry.description)}</p></li>`);
   }
   pages.set('index.html', page('Odd Parts', `<div class="panel intro">
@@ -102,6 +125,7 @@ export function render(catalog) {
   <img src="/branding/logos/odd-parts-lockup-light.svg" width="740" height="200" alt="Odd Parts">
 </picture></h1>
 <p>Open-source tools and Go modules.</p>
+<p>Running or testing against a UniFi network? <a href="/unifi">Start here</a>.</p>
 </div>
 <section aria-labelledby="projects"><h2 id="projects">Projects</h2><ul class="project-grid">${index.join('')}</ul></section>`));
   pages.set('404.html', page('Not found · Odd Parts', '<div class="panel"><h1>Not found</h1><p><a href="/">Back to Odd Parts</a></p></div>'));
@@ -114,6 +138,8 @@ if (process.argv[1] && import.meta.filename === process.argv[1]) {
   const output = `${root}/dist`;
   const assets = `${root}/public`;
   const pages = render(await readFile(`${root}/projects.toml`, 'utf8'));
+  const table = compatibility(JSON.parse(await readFile(`${root}/data/unifi-compat.json`, 'utf8')));
+  pages.set('unifi.html', page('UniFi tools · Odd Parts', (await readFile(`${root}/pages/unifi.html`, 'utf8')).replace('{{compatibility}}', () => table)));
   for (const asset of await readdir(assets)) {
     const path = asset.replace(/\.html$/, '');
     if (pages.has(asset) || pages.has(`${path}.html`) || reserved.has(path)) {

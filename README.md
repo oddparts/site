@@ -17,6 +17,9 @@ description = "A small tool for sorting widgets."
 docs = "https://github.com/oddparts/widget/wiki"
 ```
 
+`about` is a list of further paragraphs, `start` a code block that shows how to
+begin, and `suite = "unifi"` links the page to `/unifi`.
+
 Add `go = true` for a Go module whose `go.mod` declares `oddparts.dev/<slug>`.
 Add `command` with the relative package path (for example `cmd/widget`) only
 after verifying `go install` from a public release. `docs`, `releases`, and
@@ -34,6 +37,16 @@ npm run dev
 The tests exercise the generated site through the local Cloudflare runtime.
 No credentials are needed. Use `odd.parts` for friendly links and
 `oddparts.dev` for Go imports, `go install`, and automation.
+
+## The UniFi pages
+
+`pages/unifi.html` is the body of `/unifi`. Its version table comes from
+`data/unifi-compat.json`. After a ubitofu release, add the versions it was
+tested with:
+
+```sh
+node update-compat.mjs vX.Y.Z
+```
 
 ## Update the brand kit
 

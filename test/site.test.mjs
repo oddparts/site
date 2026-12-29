@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { unstable_startWorker } from 'wrangler';
-import { render } from '../build.mjs';
+import { compatibility, render } from '../build.mjs';
 
 test('catalog supports non-Go projects and escapes copy', () => {
   const pages = render(`
@@ -36,6 +36,18 @@ test('catalog rejects reserved routes and non-HTTPS destinations', () => {
   assert.throws(() => render('[src]'), /reserved project slug/);
   assert.throws(() => render('[branding]'), /reserved project slug/);
   assert.throws(() => render('[widget]\nrepo = "http://example.com/repo"'), /absolute HTTPS URL/);
+});
+
+test('compatibility list shows the Network version in each image tag', () => {
+  const list = {
+    schema: 1,
+    controllers: { 10: 'ghcr.io/oddparts/a:10.6.1-sim@sha256:ab', 11: 'ghcr.io/oddparts/b:11.1.2-uos6.0.1-seeded@sha256:cd' },
+    provider: '0.1.2',
+    go_unifi: 'v1.2.3',
+  };
+  const table = compatibility([{ ubitofu: '0.9.0', list }]);
+  assert.match(table, /<th scope="row">0\.9\.0<\/th><td>10\.6\.1, 11\.1\.2<\/td><td>0\.1\.2<\/td><td>v1\.2\.3<\/td>/);
+  assert.throws(() => compatibility([{ ubitofu: '0.9.0', list: { ...list, schema: 2 } }]), /Unknown compatibility list/);
 });
 
 test('Wrangler serves the branded site, Go discovery, shortcuts and misses', { timeout: 30_000 }, async () => {
@@ -92,7 +104,25 @@ test('Wrangler serves the branded site, Go discovery, shortcuts and misses', { t
       await response.body?.cancel();
     }
 
-    for (const path of ['/unknown?go-get=1', '/docs/subrouter', '/branding/brand-sheet.png']) {
+    for (const slug of ['ubitofu', 'terraform-provider-unifi', 'go-unifi', 'unifi-containers', 'unifi-emu']) {
+      const html = await (await request(`/${slug}/any/package?go-get=1`)).text();
+      assert.ok(html.includes(`<meta name="go-import" content="oddparts.dev/${slug} git https://github.com/oddparts/${slug}.git">`), slug);
+      assert.match(html, /href="\/unifi"/, slug);
+    }
+
+    const suite = await request('/unifi');
+    assert.equal(suite.status, 200);
+    const unifi = await suite.text();
+    for (const [, path] of unifi.matchAll(/href="(\/[a-z-]+)"/g)) {
+      const response = await request(path);
+      assert.equal(response.status, 200, path);
+      await response.body?.cancel();
+    }
+    assert.match(unifi, /<th scope="row">/);
+    assert.doesNotMatch(unifi, /\{\{/);
+
+    // The comparison is a draft: no page may be served or linked until it is approved.
+    for (const path of ['/unifi-comparison', '/unknown?go-get=1', '/docs/subrouter', '/branding/brand-sheet.png']) {
       const response = await request(path);
       assert.equal(response.status, 404, path);
       assert.doesNotMatch(await response.text(), /go-import/);

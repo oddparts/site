@@ -1,0 +1,47 @@
+<article class="panel prose">
+<h1>UniFi as code, and UniFi in tests</h1>
+<p>Open-source tools for UniFi Network controllers. Pick the job you came for.</p>
+
+<div class="entrances">
+<section>
+<h2>Run your network as code</h2>
+<p>For one or a few UniFi sites, kept in git by someone who still clicks in the UI.</p>
+<p><a href="/ubitofu">ubitofu</a> writes your live network out as OpenTofu code. When someone changes a setting in the UniFi UI or phone app, it writes that change into the code too. The <a href="/terraform-provider-unifi">oddparts/unifi provider</a> applies the changes you make in code.</p>
+<ul>
+<li><a href="https://github.com/oddparts/ubitofu/blob/main/docs/trial.md">Try it in fifteen minutes</a> on a throwaway controller</li>
+<li><a href="https://github.com/oddparts/ubitofu/blob/main/docs/adopting.md">Adopt your own network safely</a></li>
+</ul>
+</section>
+<section>
+<h2>Test against UniFi</h2>
+<p>For developers whose software talks to a UniFi controller.</p>
+<p><a href="/unifi-containers">unifi-containers</a> has real controllers in containers, ready to log in to. <a href="/unifi-emu">unifi-emu</a> adds access points, switches and gateways that the controller adopts, without hardware.</p>
+<ul>
+<li><a href="https://github.com/oddparts/unifi-containers#readme">Start a controller</a></li>
+<li><a href="https://github.com/oddparts/unifi-emu/blob/main/docs/USAGE.md">Give it devices</a></li>
+</ul>
+</section>
+</div>
+
+<h2>How the tools connect</h2>
+<pre class="diagram" role="img" aria-label="A change in the UniFi UI reaches the controller. ubitofu reads the controller and writes your code in git. OpenTofu with the oddparts/unifi provider applies the code to the controller.">
+UniFi UI ──▶ controller ──▶ ubitofu ──▶ your .tf files
+                 ▲                          │
+                 └── oddparts/unifi ◀── OpenTofu
+</pre>
+<ul>
+<li>ubitofu only reads from the controller. OpenTofu makes every change.</li>
+<li>ubitofu and the provider are both built on <a href="/go-unifi">go-unifi</a>, a Go client you can also use on its own.</li>
+<li>In tests, ours and yours, unifi-containers is the controller and unifi-emu its devices.</li>
+</ul>
+
+<h2 id="compatibility">Versions that work together</h2>
+<p>Each ubitofu release is tested with the versions in its row, and warns when your controller runs another one.</p>
+<div class="table-scroll">{{compatibility}}</div>
+
+<h2>Good to know</h2>
+<ul>
+<li>These are independent projects. Ubiquiti does not make or support them.</li>
+<li>The container images are for tests. Do not run a real network on them.</li>
+</ul>
+</article>

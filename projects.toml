@@ -4,29 +4,78 @@ description = "Route coding-agent requests across accounts."
 go = true
 releases = "https://github.com/oddparts/subrouter/releases"
 
-[unifi-emu]
-repo = "https://github.com/oddparts/unifi-emu.git"
-description = "Fake UniFi devices that speak the inform protocol, for integration tests."
+[ubitofu]
+repo = "https://github.com/oddparts/ubitofu.git"
+description = "Capture a live UniFi network into OpenTofu code, and keep the code up to date when someone changes the network in the UI."
+about = [
+  "For people who keep their network in git and still click in the UniFi UI or phone app. ubitofu compares your code, the OpenTofu state and the controller, and writes what changed in UniFi into your .tf files.",
+  "It only reads from the controller. OpenTofu makes every change to the network, after you have seen the plan.",
+]
+suite = "unifi"
 go = true
-releases = "https://github.com/oddparts/unifi-emu/releases"
+releases = "https://github.com/oddparts/ubitofu/releases"
+docs = "https://github.com/oddparts/ubitofu#readme"
+issues = "https://github.com/oddparts/ubitofu/issues"
+
+[terraform-provider-unifi]
+repo = "https://github.com/oddparts/terraform-provider-unifi.git"
+description = "The oddparts/unifi provider for OpenTofu and Terraform: manage networks, WiFi, firewall, VPN, devices and settings of a UniFi controller as code."
+about = [
+  "A fork of ubiquiti-community/unifi. An update changes only the settings your code names. The ones it leaves out keep the values they have.",
+]
+start = '''
+terraform {
+  required_providers {
+    unifi = {
+      source = "registry.terraform.io/oddparts/unifi"
+    }
+  }
+}
+'''
+suite = "unifi"
+go = true
+releases = "https://github.com/oddparts/terraform-provider-unifi/releases"
+docs = "https://registry.terraform.io/providers/oddparts/unifi/latest/docs"
+issues = "https://github.com/oddparts/terraform-provider-unifi/issues"
 
 [go-unifi]
 repo = "https://github.com/oddparts/go-unifi.git"
 description = "Go client for the UniFi Network controller API."
+about = [
+  "Go types and methods for the API the UniFi UI itself uses, generated from the controller's own definitions. It has no dependencies outside the standard library.",
+  "The provider and ubitofu are built on it. It started as a fork of ubiquiti-community/go-unifi.",
+]
+suite = "unifi"
 go = true
 releases = "https://github.com/oddparts/go-unifi/releases"
+docs = "https://pkg.go.dev/oddparts.dev/go-unifi"
+issues = "https://github.com/oddparts/go-unifi/issues"
 
 [unifi-containers]
 repo = "https://github.com/oddparts/unifi-containers.git"
 description = "UniFi controller container images and a Go test kit that boots them."
+about = [
+  "For tests, not for running a real network. An image starts with its setup wizard already done, and its healthcheck passes only when the API answers.",
+]
+start = "docker run -d --name unifi -p 127.0.0.1:8443:8443 ghcr.io/oddparts/unifi-network:seeded"
+suite = "unifi"
 go = true
 releases = "https://github.com/oddparts/unifi-containers/releases"
+docs = "https://github.com/oddparts/unifi-containers#readme"
+issues = "https://github.com/oddparts/unifi-containers/issues"
 
-[terraform-provider-unifi]
-repo = "https://github.com/oddparts/terraform-provider-unifi.git"
-description = "The oddparts/unifi provider for OpenTofu and Terraform."
+[unifi-emu]
+repo = "https://github.com/oddparts/unifi-emu.git"
+description = "Fake UniFi devices that speak the inform protocol, for integration tests."
+about = [
+  "Emulated access points, switches and gateways that a real controller adopts and shows as connected. No hardware needed.",
+]
+start = "docker run --rm ghcr.io/oddparts/unifi-emu:latest -inform http://CONTROLLER:8080/inform"
+suite = "unifi"
 go = true
-releases = "https://github.com/oddparts/terraform-provider-unifi/releases"
+releases = "https://github.com/oddparts/unifi-emu/releases"
+docs = "https://github.com/oddparts/unifi-emu/blob/main/docs/USAGE.md"
+issues = "https://github.com/oddparts/unifi-emu/issues"
 
 [ptpdrop]
 repo = "https://github.com/oddparts/ptpdrop.git"
