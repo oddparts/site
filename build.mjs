@@ -74,6 +74,15 @@ export function compatibility(releases) {
   return `<table><thead><tr><th scope="col">ubitofu</th><th scope="col">UniFi Network</th><th scope="col">oddparts/unifi provider</th><th scope="col">go-unifi</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
 }
 
+// The page describes released tools, so a publish needs a released row to show.
+export function publishable(rows) {
+  const version = /^v?\d+\.\d+\.\d+$/;
+  const releases = rows.filter(({ nightly }) => !nightly);
+  if (!releases.length || !releases.every(({ ubitofu, list }) => [ubitofu, list.provider, list.go_unifi].every((value) => version.test(value)))) {
+    throw new Error('data/unifi-compat.json must list released versions before publishing: node update-compat.mjs vX.Y.Z');
+  }
+}
+
 export function render(catalog) {
   const pages = new Map();
   const redirects = [];
@@ -138,7 +147,9 @@ if (process.argv[1] && import.meta.filename === process.argv[1]) {
   const output = `${root}/dist`;
   const assets = `${root}/public`;
   const pages = render(await readFile(`${root}/projects.toml`, 'utf8'));
-  const table = compatibility(JSON.parse(await readFile(`${root}/data/unifi-compat.json`, 'utf8')));
+  const rows = JSON.parse(await readFile(`${root}/data/unifi-compat.json`, 'utf8'));
+  if (process.env.PREVIEW !== '1') publishable(rows);
+  const table = compatibility(rows);
   pages.set('unifi.html', page('UniFi tools · Odd Parts', (await readFile(`${root}/pages/unifi.html`, 'utf8')).replace('{{compatibility}}', () => table)));
   if (process.env.DRAFTS === '1') {
     pages.set('unifi-comparison.html', page('UniFi providers compared · Odd Parts', await readFile(`${root}/drafts/unifi-comparison.html`, 'utf8'), '<meta name="robots" content="noindex">\n'));

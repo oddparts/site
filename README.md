@@ -51,6 +51,11 @@ node update-compat.mjs vX.Y.Z
 Between releases, `node update-compat.mjs nightly` shows the versions
 ubitofu's nightly tests last passed on.
 
+`npm run build`, which publishing runs, fails until the table has a row for a
+ubitofu release, naming released versions of the provider and go-unifi.
+`npm test` and `npm run dev` build a preview without that check. Merge these
+pages only once those releases exist and the row is added.
+
 `drafts/unifi-comparison.html` compares the UniFi providers. It is not
 published. To read it, run `DRAFTS=1 npm run dev` and open `/unifi-comparison`.
 

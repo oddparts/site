@@ -5,8 +5,8 @@
   "engines": {"node": ">=22"},
   "scripts": {
     "build": "node build.mjs",
-    "dev": "npm run build && wrangler dev",
-    "test": "npm run build && node --test"
+    "dev": "PREVIEW=1 npm run build && wrangler dev",
+    "test": "PREVIEW=1 npm run build && node --test"
   },
   "devDependencies": {
     "smol-toml": "1.9.1",

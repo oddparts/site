@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { unstable_startWorker } from 'wrangler';
-import { compatibility, render } from '../build.mjs';
+import { compatibility, publishable, render } from '../build.mjs';
 import { update } from '../update-compat.mjs';
 
 test('catalog supports non-Go projects and escapes copy', () => {
@@ -64,6 +64,20 @@ test('a nightly on a tagged commit is marked and replaced by the next one', () =
   assert.deepEqual(second.map(({ list }) => list.provider), ['1.0.0-2-gbbbbbbb', '1.0.0']);
   assert.match(compatibility(second), /<th scope="row">0\.12\.0 \(nightly tests\)<\/th>/);
   assert.deepEqual(update(second, 'v0.12.0', list('1.0.0')), released);
+});
+
+test('only released versions can be published', () => {
+  const list = { provider: '1.0.0', go_unifi: 'v1.2.3' };
+  const release = { ubitofu: '0.12.0', list };
+  publishable([{ ubitofu: '0.12.0-4-gabc1234', nightly: true, list }, release]);
+  for (const rows of [
+    [{ ubitofu: 'next release', list }],
+    [{ ubitofu: '0.12.0', nightly: true, list }],
+    [{ ubitofu: '0.12.0', list: { ...list, go_unifi: 'v1.2.4-0.20261228195902-f42d296c5a6e' } }],
+    [{ ubitofu: '0.12.0', list: { ...list, provider: '1.0.0-3-gabc1234' } }],
+  ]) {
+    assert.throws(() => publishable(rows), /released versions/, JSON.stringify(rows));
+  }
 });
 
 test('Wrangler serves the branded site, Go discovery, shortcuts and misses', { timeout: 30_000 }, async () => {
