@@ -21,7 +21,7 @@ issues = "https://github.com/oddparts/ubitofu/issues"
 repo = "https://github.com/oddparts/terraform-provider-unifi.git"
 description = "The oddparts/unifi provider for OpenTofu and Terraform: manage networks, WiFi, firewall, VPN, devices and settings of a UniFi controller as code."
 about = [
-  "A fork of ubiquiti-community/unifi. An update changes only the settings your code names. The ones it leaves out keep the values they have.",
+  "A fork of ubiquiti-community/unifi. An update sends only the settings that changed, so what your code leaves out keeps the value it has. Some things, such as a switch's port overrides, can only be written back whole: a change made in the UniFi UI to the same object during that write can be lost.",
 ]
 start = '''
 terraform {
@@ -43,7 +43,7 @@ repo = "https://github.com/oddparts/go-unifi.git"
 description = "Go client for the UniFi Network controller API."
 about = [
   "Go types and methods for the API the UniFi UI itself uses, generated from the controller's own definitions. It has no dependencies outside the standard library.",
-  "It started as a fork of ubiquiti-community/go-unifi. Its Patch methods write only the fields you set, and the controller keeps the rest. The provider and ubitofu are built on it.",
+  "It started as a fork of ubiquiti-community/go-unifi. Its Patch methods change only the fields you set and keep the rest. Where the API takes only a whole list or object, such as a switch's port overrides, they read it, change it and write it back, so an edit made to it in that moment can be lost. The provider and ubitofu are built on it.",
 ]
 suite = "unifi"
 go = true
