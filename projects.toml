@@ -55,7 +55,7 @@ issues = "https://github.com/oddparts/go-unifi/issues"
 repo = "https://github.com/oddparts/unifi-containers.git"
 description = "UniFi controller container images and a Go test kit that boots them."
 about = [
-  "For tests, not for running a real network. An image starts with its setup wizard already done, and its healthcheck passes only when the API answers.",
+  "For tests, not for running a real network. The seeded and sim images start with the setup wizard already done. They turn healthy once a login and the API have answered, and stay healthy without asking again: it says the controller started, not that it is still up.",
 ]
 start = "docker run -d --name unifi -p 127.0.0.1:8443:8443 ghcr.io/oddparts/unifi-network:seeded"
 suite = "unifi"
