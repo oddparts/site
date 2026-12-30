@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { unstable_startWorker } from 'wrangler';
@@ -152,6 +152,10 @@ test('Wrangler serves the branded site, Go discovery, shortcuts and misses', { t
     assert.doesNotMatch(unifi, /\{\{/);
 
     // The comparison is a draft: no page may be served or linked until it is approved.
+    const built = new URL('../dist/', import.meta.url);
+    for (const name of (await readdir(built)).filter((file) => file.endsWith('.html') || file === '_redirects')) {
+      assert.doesNotMatch(await readFile(new URL(name, built), 'utf8'), /unifi-comparison/, name);
+    }
     for (const path of ['/unifi-comparison', '/unknown?go-get=1', '/docs/subrouter', '/branding/brand-sheet.png']) {
       const response = await request(path);
       assert.equal(response.status, 404, path);
