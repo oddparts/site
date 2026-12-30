@@ -53,7 +53,7 @@
 <h3>ubiquiti-community/unifi</h3>
 <ul>
 <li>Far more people run it, so more problems are found and reported.</li>
-<li>It has a resource for a single switch port, <code>unifi_device_port</code>, and one for traffic matching lists. Ours sets ports only through <code>unifi_device</code>.</li>
+<li>It has a resource for a single switch port, <code>unifi_device_port</code>, and one for traffic matching lists. Ours keeps a port's settings only in <code>unifi_device</code>; its <code>unifi_port</code> action sets PoE once and records nothing.</li>
 <li>It sets a WAN's PPPoE login and its third and fourth DNS server. Ours does not.</li>
 </ul>
 <h3>filipowm/unifi</h3>
