@@ -154,18 +154,30 @@ export function render(catalog) {
   return pages;
 }
 
+// Every page. Without PREVIEW this is what gets published.
+export function site({ catalog, rows, unifi, draft }, env) {
+  const preview = env.PREVIEW === '1';
+  if (!preview) publishable(rows);
+  const pages = render(catalog);
+  const table = compatibility(rows);
+  pages.set('unifi.html', page('UniFi tools · Odd Parts', unifi.replace('{{compatibility}}', () => table).replace('{{trial}}', () => trialRef(rows))));
+  if (preview && env.DRAFTS === '1') {
+    pages.set('unifi-comparison.html', page('UniFi providers compared · Odd Parts', draft, '<meta name="robots" content="noindex">\n'));
+  }
+  return pages;
+}
+
 if (process.argv[1] && import.meta.filename === process.argv[1]) {
   const root = import.meta.dirname;
   const output = `${root}/dist`;
   const assets = `${root}/public`;
-  const pages = render(await readFile(`${root}/projects.toml`, 'utf8'));
-  const rows = JSON.parse(await readFile(`${root}/data/unifi-compat.json`, 'utf8'));
-  if (process.env.PREVIEW !== '1') publishable(rows);
-  const table = compatibility(rows);
-  pages.set('unifi.html', page('UniFi tools · Odd Parts', (await readFile(`${root}/pages/unifi.html`, 'utf8')).replace('{{compatibility}}', () => table).replace('{{trial}}', () => trialRef(rows))));
-  if (process.env.DRAFTS === '1') {
-    pages.set('unifi-comparison.html', page('UniFi providers compared · Odd Parts', await readFile(`${root}/drafts/unifi-comparison.html`, 'utf8'), '<meta name="robots" content="noindex">\n'));
-  }
+  const read = (file) => readFile(`${root}/${file}`, 'utf8');
+  const pages = site({
+    catalog: await read('projects.toml'),
+    rows: JSON.parse(await read('data/unifi-compat.json')),
+    unifi: await read('pages/unifi.html'),
+    draft: await read('drafts/unifi-comparison.html'),
+  }, process.env);
   for (const asset of await readdir(assets)) {
     const path = asset.replace(/\.html$/, '');
     if (pages.has(asset) || pages.has(`${path}.html`) || reserved.has(path)) {

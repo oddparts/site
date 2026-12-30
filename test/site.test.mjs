@@ -3,7 +3,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { unstable_startWorker } from 'wrangler';
-import { compatibility, publishable, render, trialRef } from '../build.mjs';
+import { compatibility, publishable, render, site, trialRef } from '../build.mjs';
 import { update } from '../update-compat.mjs';
 
 test('catalog supports non-Go projects and escapes copy', () => {
@@ -93,6 +93,15 @@ test('a release written with a v survives a nightly', () => {
   const list = { schema: 1, controllers: { 10: 'ghcr.io/oddparts/a:10.6.1-sim@sha256:ab' }, provider: '1.0.0', go_unifi: 'v1.2.3' };
   const rows = update([{ ubitofu: 'v0.12.0', list }], 'nightly', [{ ubitofu: '0.12.0-1-gaaaaaaa', list }]);
   assert.deepEqual(rows.map(({ ubitofu }) => ubitofu), ['0.12.0-1-gaaaaaaa', '0.12.0']);
+});
+
+test('a publishing build leaves the draft out and needs a release', () => {
+  const list = { schema: 1, controllers: { 10: 'ghcr.io/oddparts/a:10.6.1-sim@sha256:ab' }, provider: '1.0.0', go_unifi: 'v1.2.3' };
+  const files = { catalog: '', unifi: '{{compatibility}}', draft: 'draft' };
+  const released = { ...files, rows: [{ ubitofu: '0.12.0', list }] };
+  assert.ok(!site(released, { DRAFTS: '1' }).has('unifi-comparison.html'));
+  assert.ok(site(released, { DRAFTS: '1', PREVIEW: '1' }).has('unifi-comparison.html'));
+  assert.throws(() => site({ ...files, rows: [{ ubitofu: 'next release', list }] }, {}), /released versions/);
 });
 
 test('Wrangler serves the branded site, Go discovery, shortcuts and misses', { timeout: 30_000 }, async () => {

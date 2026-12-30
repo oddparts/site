@@ -82,9 +82,12 @@ the assets from a reviewed source commit with a clean working tree:
 ```sh
 npm ci
 npm test
-npm exec -- wrangler versions upload
+npm run build && npm exec -- wrangler versions upload
 npm exec -- wrangler versions deploy
 ```
+
+`npm test` leaves a preview in `dist/`, so the upload follows a publishing
+build. If that build fails, nothing may be uploaded.
 
 Select the version just uploaded. Check the version preview if enabled before
 promotion. After promotion, check the homepage, the module root and a nested
