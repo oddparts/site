@@ -48,8 +48,8 @@ tested with:
 node update-compat.mjs vX.Y.Z
 ```
 
-Between releases, `node update-compat.mjs nightly` shows the versions
-ubitofu's nightly tests last passed on.
+Between releases, `node update-compat.mjs nightly` shows the last
+combination ubitofu's nightly tests recorded as passing.
 
 `npm run build`, which publishing runs, fails until the table has a row for a
 ubitofu release, naming released versions of the provider and go-unifi.
