@@ -21,3 +21,9 @@ repo = "https://github.com/oddparts/unifi-containers.git"
 description = "UniFi controller container images and a Go test kit that boots them."
 go = true
 releases = "https://github.com/oddparts/unifi-containers/releases"
+
+[terraform-provider-unifi]
+repo = "https://github.com/oddparts/terraform-provider-unifi.git"
+description = "The oddparts/unifi provider for OpenTofu and Terraform."
+go = true
+releases = "https://github.com/oddparts/terraform-provider-unifi/releases"
