@@ -89,6 +89,12 @@ test('publishing needs ubitofu 0.12.0 or later and a controller, and links its t
   assert.equal(trialRef([rows[0]]), 'main');
 });
 
+test('a release written with a v survives a nightly', () => {
+  const list = { schema: 1, controllers: { 10: 'ghcr.io/oddparts/a:10.6.1-sim@sha256:ab' }, provider: '1.0.0', go_unifi: 'v1.2.3' };
+  const rows = update([{ ubitofu: 'v0.12.0', list }], 'nightly', [{ ubitofu: '0.12.0-1-gaaaaaaa', list }]);
+  assert.deepEqual(rows.map(({ ubitofu }) => ubitofu), ['0.12.0-1-gaaaaaaa', '0.12.0']);
+});
+
 test('Wrangler serves the branded site, Go discovery, shortcuts and misses', { timeout: 30_000 }, async () => {
   process.env.WRANGLER_SEND_METRICS = 'false';
   const worker = await unstable_startWorker({

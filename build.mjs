@@ -79,9 +79,11 @@ export function compatibility(releases) {
 export function publishable(rows) {
   const version = /^v?\d+\.\d+\.\d+$/;
   const releases = rows.filter(({ nightly }) => !nightly);
-  // 0.12.0 is the first ubitofu these pages describe.
-  if (!releases.length || !releases.every(({ ubitofu, list }) => [ubitofu, list.provider, list.go_unifi].every((value) => version.test(value))
-    && ubitofu.localeCompare('0.12.0', undefined, { numeric: true }) >= 0)) {
+  // 0.12.0 is the first ubitofu these pages describe. The updater writes it without a v.
+  const described = ({ ubitofu, list }) => /^\d/.test(ubitofu)
+    && [ubitofu, list.provider, list.go_unifi].every((value) => version.test(value))
+    && ubitofu.localeCompare('0.12.0', undefined, { numeric: true }) >= 0;
+  if (!releases.length || !releases.every(described)) {
     throw new Error('data/unifi-compat.json must list released versions before publishing: node update-compat.mjs vX.Y.Z');
   }
 }

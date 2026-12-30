@@ -7,7 +7,7 @@ import { compatibility } from './build.mjs';
 
 // A release replaces its own row, and every new list replaces the nightly ones.
 export function update(rows, tag, fetched) {
-  const older = rows.filter(({ ubitofu, nightly }) => !nightly && /^\d+\.\d+\.\d+$/.test(ubitofu) && ubitofu !== tag.slice(1));
+  const older = rows.map((row) => ({ ...row, ubitofu: row.ubitofu.replace(/^v/, '') })).filter(({ ubitofu, nightly }) => !nightly && /^\d+\.\d+\.\d+$/.test(ubitofu) && ubitofu !== tag.slice(1));
   // A tagged commit's nightly carries the release's version, so mark where it came from.
   const newest = tag === 'nightly'
     ? fetched.map((row) => ({ ...row, nightly: true }))
