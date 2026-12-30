@@ -6,9 +6,9 @@ releases = "https://github.com/oddparts/subrouter/releases"
 
 [ubitofu]
 repo = "https://github.com/oddparts/ubitofu.git"
-description = "Capture a live UniFi network into OpenTofu code, and keep the code up to date when someone changes the network in the UI."
+description = "Capture a live UniFi network into OpenTofu code, and bring later changes made in the UI back into it."
 about = [
-  "For people who keep their network in git and still click in the UniFi UI or phone app. ubitofu compares your code, the OpenTofu state and the controller, and writes what changed in UniFi into your .tf files.",
+  "For people who keep their network in git and still click in the UniFi UI or phone app. ubitofu compares your code, the OpenTofu state and the controller, and writes what changed in UniFi into your .tf files: settings your code names, and objects added or removed. What it cannot settle, such as a setting you changed in both places, it reports for you to decide.",
   "It only reads from the controller. OpenTofu makes every change to the network, after you have seen the plan.",
 ]
 suite = "unifi"
