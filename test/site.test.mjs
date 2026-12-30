@@ -3,7 +3,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { unstable_startWorker } from 'wrangler';
-import { compatibility, publishable, render } from '../build.mjs';
+import { compatibility, publishable, render, trialRef } from '../build.mjs';
 import { update } from '../update-compat.mjs';
 
 test('catalog supports non-Go projects and escapes copy', () => {
@@ -78,6 +78,15 @@ test('only released versions can be published', () => {
   ]) {
     assert.throws(() => publishable(rows), /released versions/, JSON.stringify(rows));
   }
+});
+
+test('publishing needs ubitofu 0.12.0 or later and a controller, and links its trial', () => {
+  const list = { schema: 1, controllers: { 10: 'ghcr.io/oddparts/a:10.6.1-sim@sha256:ab' }, provider: '1.0.0', go_unifi: 'v1.2.3' };
+  assert.throws(() => publishable([{ ubitofu: '0.11.5', list }]), /released versions/);
+  assert.throws(() => compatibility([{ ubitofu: '0.12.0', list: { ...list, controllers: {} } }]), /No controllers/);
+  const rows = [{ ubitofu: '0.13.0', nightly: true, list }, { ubitofu: '0.12.0', list }, { ubitofu: '0.100.0', list }];
+  assert.equal(trialRef(rows), 'v0.100.0');
+  assert.equal(trialRef([rows[0]]), 'main');
 });
 
 test('Wrangler serves the branded site, Go discovery, shortcuts and misses', { timeout: 30_000 }, async () => {

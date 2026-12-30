@@ -68,6 +68,7 @@ export function compatibility(releases) {
       if (!version) throw new Error(`No UniFi Network version in ${image}`);
       return version;
     });
+    if (!networks.length) throw new Error(`No controllers in the list for ubitofu ${ubitofu}`);
     const cells = [networks.join(', '), list.provider, list.go_unifi].map((value) => `<td>${escape(value)}</td>`).join('');
     return `<tr><th scope="row">${escape(ubitofu)}${nightly ? ' (nightly tests)' : ''}</th>${cells}</tr>`;
   });
@@ -78,9 +79,18 @@ export function compatibility(releases) {
 export function publishable(rows) {
   const version = /^v?\d+\.\d+\.\d+$/;
   const releases = rows.filter(({ nightly }) => !nightly);
-  if (!releases.length || !releases.every(({ ubitofu, list }) => [ubitofu, list.provider, list.go_unifi].every((value) => version.test(value)))) {
+  // 0.12.0 is the first ubitofu these pages describe.
+  if (!releases.length || !releases.every(({ ubitofu, list }) => [ubitofu, list.provider, list.go_unifi].every((value) => version.test(value))
+    && ubitofu.localeCompare('0.12.0', undefined, { numeric: true }) >= 0)) {
     throw new Error('data/unifi-compat.json must list released versions before publishing: node update-compat.mjs vX.Y.Z');
   }
+}
+
+// The trial's files change with the program, so link the newest release's copy.
+export function trialRef(rows) {
+  const releases = rows.filter(({ nightly, ubitofu }) => !nightly && /^\d+\.\d+\.\d+$/.test(ubitofu));
+  const newest = releases.map(({ ubitofu }) => ubitofu).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))[0];
+  return newest ? `v${newest}` : 'main';
 }
 
 export function render(catalog) {
@@ -150,7 +160,7 @@ if (process.argv[1] && import.meta.filename === process.argv[1]) {
   const rows = JSON.parse(await readFile(`${root}/data/unifi-compat.json`, 'utf8'));
   if (process.env.PREVIEW !== '1') publishable(rows);
   const table = compatibility(rows);
-  pages.set('unifi.html', page('UniFi tools · Odd Parts', (await readFile(`${root}/pages/unifi.html`, 'utf8')).replace('{{compatibility}}', () => table)));
+  pages.set('unifi.html', page('UniFi tools · Odd Parts', (await readFile(`${root}/pages/unifi.html`, 'utf8')).replace('{{compatibility}}', () => table).replace('{{trial}}', () => trialRef(rows))));
   if (process.env.DRAFTS === '1') {
     pages.set('unifi-comparison.html', page('UniFi providers compared · Odd Parts', await readFile(`${root}/drafts/unifi-comparison.html`, 'utf8'), '<meta name="robots" content="noindex">\n'));
   }
