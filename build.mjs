@@ -61,7 +61,7 @@ ${metadata}<meta name="viewport" content="width=device-width, initial-scale=1">
 
 // Turns ubitofu's compatibility lists into table rows, newest first.
 export function compatibility(releases) {
-  const rows = releases.map(({ ubitofu, list }) => {
+  const rows = releases.map(({ ubitofu, list, nightly }) => {
     if (list?.schema !== 1) throw new Error(`Unknown compatibility list schema for ubitofu ${ubitofu}`);
     const networks = Object.values(list.controllers).map((image) => {
       const version = /:(\d+\.\d+\.\d+)-/.exec(image)?.[1];
@@ -69,7 +69,7 @@ export function compatibility(releases) {
       return version;
     });
     const cells = [networks.join(', '), list.provider, list.go_unifi].map((value) => `<td>${escape(value)}</td>`).join('');
-    return `<tr><th scope="row">${escape(ubitofu)}</th>${cells}</tr>`;
+    return `<tr><th scope="row">${escape(ubitofu)}${nightly ? ' (nightly tests)' : ''}</th>${cells}</tr>`;
   });
   return `<table><thead><tr><th scope="col">ubitofu</th><th scope="col">UniFi Network</th><th scope="col">oddparts/unifi provider</th><th scope="col">go-unifi</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
 }

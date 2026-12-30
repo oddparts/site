@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { unstable_startWorker } from 'wrangler';
 import { compatibility, render } from '../build.mjs';
+import { update } from '../update-compat.mjs';
 
 test('catalog supports non-Go projects and escapes copy', () => {
   const pages = render(`
@@ -48,6 +49,21 @@ test('compatibility list shows the Network version in each image tag', () => {
   const table = compatibility([{ ubitofu: '0.9.0', list }]);
   assert.match(table, /<th scope="row">0\.9\.0<\/th><td>10\.6\.1, 11\.1\.2<\/td><td>0\.1\.2<\/td><td>v1\.2\.3<\/td>/);
   assert.throws(() => compatibility([{ ubitofu: '0.9.0', list: { ...list, schema: 2 } }]), /Unknown compatibility list/);
+});
+
+test('a nightly on a tagged commit is marked and replaced by the next one', () => {
+  const list = (provider) => ({
+    schema: 1,
+    controllers: { 10: 'ghcr.io/oddparts/a:10.6.1-sim@sha256:ab' },
+    provider,
+    go_unifi: 'v1.2.3',
+  });
+  const released = update([], 'v0.12.0', list('1.0.0'));
+  const first = update(released, 'nightly', [{ ubitofu: '0.12.0', list: list('1.0.0-1-gaaaaaaa') }]);
+  const second = update(first, 'nightly', [{ ubitofu: '0.12.0', list: list('1.0.0-2-gbbbbbbb') }]);
+  assert.deepEqual(second.map(({ list }) => list.provider), ['1.0.0-2-gbbbbbbb', '1.0.0']);
+  assert.match(compatibility(second), /<th scope="row">0\.12\.0 \(nightly tests\)<\/th>/);
+  assert.deepEqual(update(second, 'v0.12.0', list('1.0.0')), released);
 });
 
 test('Wrangler serves the branded site, Go discovery, shortcuts and misses', { timeout: 30_000 }, async () => {
