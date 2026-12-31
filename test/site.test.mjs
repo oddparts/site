@@ -74,6 +74,14 @@ test('Wrangler serves the branded site, Go discovery, shortcuts and misses', { t
       assert.doesNotMatch(html, /go install/);
     }
 
+    for (const path of ['/ptpdrop', '/ptpdrop?go-get=1', '/ptpdrop/ptpip?go-get=1']) {
+      const response = await request(path);
+      assert.equal(response.status, 200, path);
+      assert.equal(response.headers.get('location'), null, path);
+      const html = await response.text();
+      assert.ok(html.includes('<meta name="go-import" content="oddparts.dev/ptpdrop git https://github.com/oddparts/ptpdrop.git">'), path);
+    }
+
     for (const [path, destination] of [
       ['/src/subrouter', 'https://github.com/oddparts/subrouter'],
       ['/releases/subrouter', 'https://github.com/oddparts/subrouter/releases'],
