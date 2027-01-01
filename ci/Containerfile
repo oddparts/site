@@ -1,0 +1,10 @@
+FROM docker.io/library/node:24-bookworm-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 git bash ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt/site-deps
+COPY package.json package-lock.json ./
+RUN npm ci \
+    && chmod -R a+rX /opt/site-deps

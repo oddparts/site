@@ -1,15 +1,11 @@
 name: check
-
 on:
-  pull_request:
-  push:
-    branches: [main]
-
+  workflow_dispatch:
 jobs:
-  site:
-    runs-on: ubuntu-latest
-    container: node:24-bookworm
-    steps:
-      - uses: actions/checkout@v4
-      - run: npm ci
-      - run: npm test
+  check:
+    uses: you-had-one-job/betterci/.github/workflows/betterci-check.yml@v1
+    secrets:
+      REGISTRY_USER: ${{ secrets.REGISTRY_USER }}
+      REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+  denylist:
+    uses: you-had-one-job/betterci/.forgejo/workflows/betterci-check-denylist.yml@v1

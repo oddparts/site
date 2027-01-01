@@ -1,0 +1,11 @@
+image = "ci/Containerfile"
+inputs = ["package.json", "package-lock.json"]
+timeout = 300
+cpus = "2"
+memory = "2g"
+
+[hooks]
+check = "ci/check"
+
+[lander]
+required_jobs = ["check-denylist"]
