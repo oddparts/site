@@ -17,8 +17,8 @@ description = "A small tool for sorting widgets."
 docs = "https://github.com/oddparts/widget/wiki"
 ```
 
-`about` is a list of further paragraphs, `start` a code block that shows how to
-begin, and `suite = "unifi"` links the page to `/unifi`.
+`about` is a list of further paragraphs, and `start` is a code block that
+shows how to begin.
 
 Add `go = true` for a Go module whose `go.mod` declares `oddparts.dev/<slug>`.
 Add `command` with the relative package path (for example `cmd/widget`) only
@@ -37,27 +37,6 @@ npm run dev
 The tests exercise the generated site through the local Cloudflare runtime.
 No credentials are needed. Use `odd.parts` for friendly links and
 `oddparts.dev` for Go imports, `go install`, and automation.
-
-## The UniFi pages
-
-`pages/unifi.html` is the body of `/unifi`. Its version table comes from
-`data/unifi-compat.json`. After a ubitofu release, add the versions it was
-tested with:
-
-```sh
-node update-compat.mjs vX.Y.Z
-```
-
-Between releases, `node update-compat.mjs nightly` shows the last
-combination ubitofu's nightly tests recorded as passing.
-
-`npm run build`, which publishing runs, fails until the table has a row for a
-ubitofu release, naming released versions of the provider and go-unifi.
-`npm test` and `npm run dev` build a preview without that check. Merge these
-pages only once those releases exist and the row is added.
-
-`drafts/unifi-comparison.html` compares the UniFi providers. It is not
-published. To read it, run `DRAFTS=1 npm run dev` and open `/unifi-comparison`.
 
 ## Update the brand kit
 
@@ -85,9 +64,6 @@ npm test
 npm run build && npm exec -- wrangler versions upload
 npm exec -- wrangler versions deploy
 ```
-
-`npm test` leaves a preview in `dist/`, so the upload follows a publishing
-build. If that build fails, nothing may be uploaded.
 
 Select the version just uploaded. Check the version preview if enabled before
 promotion. After promotion, check the homepage, the module root and a nested

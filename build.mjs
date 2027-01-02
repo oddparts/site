@@ -12,8 +12,8 @@ const brandAssets = [
   'logos/odd-parts-lockup-dark.svg',
 ];
 const links = { src: 'Source', releases: 'Releases', docs: 'Docs', issues: 'Issues' };
-const fields = new Set(['repo', 'description', 'about', 'start', 'suite', 'go', 'command', 'releases', 'docs', 'issues']);
-const reserved = new Set(['index', '404', 'branding', 'unifi', 'unifi-comparison', ...Object.keys(links)]);
+const fields = new Set(['repo', 'description', 'about', 'start', 'go', 'command', 'releases', 'docs', 'issues']);
+const reserved = new Set(['index', '404', 'branding', ...Object.keys(links)]);
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const commandPattern = /^[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*$/;
 
@@ -59,42 +59,6 @@ ${metadata}<meta name="viewport" content="width=device-width, initial-scale=1">
 `;
 }
 
-// Turns ubitofu's compatibility lists into table rows, newest first.
-export function compatibility(releases) {
-  const rows = releases.map(({ ubitofu, list, nightly }) => {
-    if (list?.schema !== 1) throw new Error(`Unknown compatibility list schema for ubitofu ${ubitofu}`);
-    const networks = Object.values(list.controllers).map((image) => {
-      const version = /:(\d+\.\d+\.\d+)-/.exec(image)?.[1];
-      if (!version) throw new Error(`No UniFi Network version in ${image}`);
-      return version;
-    });
-    if (!networks.length) throw new Error(`No controllers in the list for ubitofu ${ubitofu}`);
-    const cells = [networks.join(', '), list.provider, list.go_unifi].map((value) => `<td>${escape(value)}</td>`).join('');
-    return `<tr><th scope="row">${escape(ubitofu)}${nightly ? ' (nightly tests)' : ''}</th>${cells}</tr>`;
-  });
-  return `<table><thead><tr><th scope="col">ubitofu</th><th scope="col">UniFi Network</th><th scope="col">oddparts/unifi provider</th><th scope="col">go-unifi</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
-}
-
-// The page describes released tools, so a publish needs a released row to show.
-export function publishable(rows) {
-  const version = /^v?\d+\.\d+\.\d+$/;
-  const releases = rows.filter(({ nightly }) => !nightly);
-  // 0.12.0 is the first ubitofu these pages describe. The updater writes it without a v.
-  const described = ({ ubitofu, list }) => /^\d/.test(ubitofu)
-    && [ubitofu, list.provider, list.go_unifi].every((value) => version.test(value))
-    && ubitofu.localeCompare('0.12.0', undefined, { numeric: true }) >= 0;
-  if (!releases.length || !releases.every(described)) {
-    throw new Error('data/unifi-compat.json must list released versions before publishing: node update-compat.mjs vX.Y.Z');
-  }
-}
-
-// The trial's files change with the program, so link the newest release's copy.
-export function trialRef(rows) {
-  const releases = rows.filter(({ nightly, ubitofu }) => !nightly && /^\d+\.\d+\.\d+$/.test(ubitofu));
-  const newest = releases.map(({ ubitofu }) => ubitofu).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))[0];
-  return newest ? `v${newest}` : 'main';
-}
-
 export function render(catalog) {
   const pages = new Map();
   const redirects = [];
@@ -111,7 +75,6 @@ export function render(catalog) {
       throw new Error(`${slug}.about must be a list of paragraphs`);
     }
     if (entry.start !== undefined && typeof entry.start !== 'string') throw new Error(`${slug}.start must be a string`);
-    if (entry.suite !== undefined && entry.suite !== 'unifi') throw new Error(`${slug}.suite must be "unifi"`);
     if (entry.go !== undefined && typeof entry.go !== 'boolean') throw new Error(`${slug}.go must be a boolean`);
     if (entry.command !== undefined && (!entry.go || typeof entry.command !== 'string' || !commandPattern.test(entry.command))) {
       throw new Error(`${slug}.command must be a Go package path relative to the module`);
@@ -136,8 +99,7 @@ export function render(catalog) {
     const install = entry.command ? `<p><code>go install ${module}/${entry.command}@latest</code></p>` : '';
     const about = (entry.about ?? []).map((text) => `<p>${escape(text)}</p>`).join('');
     const start = entry.start ? `<pre><code>${escape(entry.start.trim())}</code></pre>` : '';
-    const suite = entry.suite ? '<p><a href="/unifi">How the UniFi tools fit together</a></p>' : '';
-    pages.set(`${slug}.html`, page(`${slug} · Odd Parts`, `<article class="panel"><h1>${slug}</h1><p>${escape(entry.description)}</p>${about}${start}${install}${suite}<ul class="project-links">${navigation}</ul></article>`, metadata));
+    pages.set(`${slug}.html`, page(`${slug} · Odd Parts`, `<article class="panel"><h1>${slug}</h1><p>${escape(entry.description)}</p>${about}${start}${install}<ul class="project-links">${navigation}</ul></article>`, metadata));
     index.push(`<li class="project-card"><h3><a href="/${slug}">${slug}</a></h3><p>${escape(entry.description)}</p></li>`);
   }
   pages.set('index.html', page('Odd Parts', `<div class="panel intro">
@@ -146,7 +108,6 @@ export function render(catalog) {
   <img src="/branding/logos/odd-parts-lockup-light.svg" width="740" height="200" alt="Odd Parts">
 </picture></h1>
 <p>Open-source tools and Go modules.</p>
-<p>Running or testing against a UniFi network? <a href="/unifi">Start here</a>.</p>
 </div>
 <section aria-labelledby="projects"><h2 id="projects">Projects</h2><ul class="project-grid">${index.join('')}</ul></section>`));
   pages.set('404.html', page('Not found · Odd Parts', '<div class="panel"><h1>Not found</h1><p><a href="/">Back to Odd Parts</a></p></div>'));
@@ -154,30 +115,11 @@ export function render(catalog) {
   return pages;
 }
 
-// Every page. Without PREVIEW this is what gets published.
-export function site({ catalog, rows, unifi, draft }, env) {
-  const preview = env.PREVIEW === '1';
-  if (!preview) publishable(rows);
-  const pages = render(catalog);
-  const table = compatibility(rows);
-  pages.set('unifi.html', page('UniFi tools · Odd Parts', unifi.replace('{{compatibility}}', () => table).replace('{{trial}}', () => trialRef(rows))));
-  if (preview && env.DRAFTS === '1') {
-    pages.set('unifi-comparison.html', page('UniFi providers compared · Odd Parts', draft, '<meta name="robots" content="noindex">\n'));
-  }
-  return pages;
-}
-
 if (process.argv[1] && import.meta.filename === process.argv[1]) {
   const root = import.meta.dirname;
   const output = `${root}/dist`;
   const assets = `${root}/public`;
-  const read = (file) => readFile(`${root}/${file}`, 'utf8');
-  const pages = site({
-    catalog: await read('projects.toml'),
-    rows: JSON.parse(await read('data/unifi-compat.json')),
-    unifi: await read('pages/unifi.html'),
-    draft: await read('drafts/unifi-comparison.html'),
-  }, process.env);
+  const pages = render(await readFile(`${root}/projects.toml`, 'utf8'));
   for (const asset of await readdir(assets)) {
     const path = asset.replace(/\.html$/, '');
     if (pages.has(asset) || pages.has(`${path}.html`) || reserved.has(path)) {

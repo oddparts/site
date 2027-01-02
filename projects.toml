@@ -11,7 +11,6 @@ about = [
   "For people who keep their network in git and still click in the UniFi UI or phone app. ubitofu compares your code, the OpenTofu state and the controller, and writes what changed in UniFi into your .tf files: settings your code names, and objects added or removed. It does not write secrets such as passphrases, or settings you told it to ignore. A changed secret, or a setting you changed in both places, it reports for you to decide.",
   "It only reads from the controller. OpenTofu makes every change to the network, after you have seen the plan.",
 ]
-suite = "unifi"
 go = true
 releases = "https://github.com/oddparts/ubitofu/releases"
 docs = "https://github.com/oddparts/ubitofu#readme"
@@ -32,7 +31,6 @@ terraform {
   }
 }
 '''
-suite = "unifi"
 go = true
 releases = "https://github.com/oddparts/terraform-provider-unifi/releases"
 docs = "https://registry.terraform.io/providers/oddparts/unifi/latest/docs"
@@ -45,7 +43,6 @@ about = [
   "Go types and methods for the API the UniFi UI itself uses, generated from the controller's own definitions. It has no dependencies outside the standard library.",
   "It started as a fork of ubiquiti-community/go-unifi. Its Patch methods change only the fields you set. A list you set usually replaces the stored list; PatchDevicePorts and PatchDeviceRadios merge entries by port and by radio instead. Where a method has to read something and write it back whole, as for port overrides, an edit made to it in that moment can be lost. The provider and ubitofu are built on it.",
 ]
-suite = "unifi"
 go = true
 releases = "https://github.com/oddparts/go-unifi/releases"
 docs = "https://pkg.go.dev/oddparts.dev/go-unifi"
@@ -61,7 +58,6 @@ start = '''
 docker network create unifi
 docker run -d --name unifi --network unifi -p 127.0.0.1:8443:8443 ghcr.io/oddparts/unifi-network:seeded
 '''
-suite = "unifi"
 go = true
 releases = "https://github.com/oddparts/unifi-containers/releases"
 docs = "https://github.com/oddparts/unifi-containers#readme"
@@ -97,7 +93,6 @@ for i in $(seq 60); do  # up to 5 minutes
   sleep 5
 done
 '''
-suite = "unifi"
 go = true
 releases = "https://github.com/oddparts/unifi-emu/releases"
 docs = "https://github.com/oddparts/unifi-emu/blob/main/docs/USAGE.md"
